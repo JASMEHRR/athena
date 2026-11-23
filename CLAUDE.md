@@ -8,7 +8,7 @@ Athena is JasMehr's MBA study tutor. Full spec: OVERNIGHT.md (build) and REFRESH
 3. **Stay in this folder.** Only create or change files here. `E:\college` and `inbox/` are read-only: never move, rename, edit or delete anything in them. Working copies go to `data/converted/`. Never touch other projects in E:\imp\projects.
 4. **Git:** commit after every finished task (`wip:` for partial work). Push only to `origin` (JasMehr's public GitHub repo, approved 6 Oct 2026); never add other remotes, force-push, rewrite history, `git reset --hard` or `git clean`.
 5. **Python:** 3.11 in `.venv`. Install with `.venv\Scripts\python -m pip install ...`. CPU only. Times are Asia/Kolkata.
-6. **Always runnable:** tests pass at every commit. Port 8766 for tests, 8765 is JasMehr's. Stop any server you start.
+6. **Always runnable:** tests pass at every commit. Port 8766 for tests, 8770 is JasMehr's (8765 belongs to Post Studio). Stop any server you start.
 7. **Words JasMehr reads** (UI, lessons, MORNING.md): plain, friendly English, no em dashes, call him JasMehr.
 8. Never edit OVERNIGHT.md, run-overnight.ps1 or `.loop/` (except creating the done file named in the prompt).
 9. Never rename a content ID once written; retire instead. Importing content never drops progress tables.

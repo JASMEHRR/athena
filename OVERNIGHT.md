@@ -22,7 +22,7 @@ How the AI part works with no paid APIs: **you are the AI.** During these sessio
 7. **Don't loop on failure.** If the same task fails 3 times, mark it BLOCKED in PROGRESS.md with the error and what you tried, and move on.
 8. **Words JasMehr reads** (UI text, lessons, MORNING.md): plain, friendly, simple English. Never use em dashes. Call him JasMehr.
 9. **This machine.** Windows 11, Python 3.11 in `.venv`. Always install with `.venv\Scripts\python -m pip install ...` (plain `pip` breaks here). Use pathlib. The GPU (GTX 1650, old driver) is not usable, so everything runs on CPU. Times are India time (Asia/Kolkata).
-10. **Always runnable.** Tests pass at every commit. Never end a round with the app broken. Stop any server or background process you started before the round ends. Use port 8766 for tests; 8765 is JasMehr's.
+10. **Always runnable.** Tests pass at every commit. Never end a round with the app broken. Stop any server or background process you started before the round ends. Use port 8766 for tests; 8770 is JasMehr's (8765 belongs to Post Studio).
 11. **The loop's files.** Never edit run-overnight.ps1 or anything in `.loop/`, except creating the done file named in your prompt.
 
 ## 3. How each round works
@@ -74,7 +74,7 @@ If neither source has any course decks, build and test everything against a smal
 - google-api-python-client and google-auth-oauthlib for the Classroom sync (read-only).
 - pytest and FastAPI TestClient. Playwright for page screenshots, with PLAYWRIGHT_BROWSERS_PATH set to `.cache/ms-playwright` inside this folder. If Playwright can't be installed, fall back to HTTP smoke tests.
 - Frontend: plain HTML, CSS and ES modules served by FastAPI. Works offline. Charts and heatmaps in SVG and CSS.
-- The app listens on 127.0.0.1:8765 only.
+- The app listens on 127.0.0.1:8770 only (8765 until 24 Nov 2026; Post Studio needs that port).
 
 ## 6. Content pipeline
 
@@ -139,7 +139,7 @@ IDs are lowercase slugs. Question ids are `<topic_id>-q-<short hash of the stem>
 
 ## 7. The app
 
-`scripts\start-athena.bat` imports content into SQLite (safe to rerun), backs up the database (keeps 14), starts the server and opens http://127.0.0.1:8765.
+`scripts\start-athena.bat` imports content into SQLite (safe to rerun), backs up the database (keeps 14), starts the server and opens http://127.0.0.1:8770.
 
 **Look and feel:** calm, focused, premium. Dark mode by default plus a light mode, one accent color, big readable lesson text (18px or more), generous spacing, minimal motion. Same family as the Nothing/iOS-inspired look of JasMehr's ClipForge app. Keyboard friendly (Enter continues, 1 to 4 grade flashcards). Works at phone width. Every page has a friendly empty state.
 

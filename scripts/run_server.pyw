@@ -1,6 +1,6 @@
 """Windowless Athena server, started at login when reminders are installed.
 
-Opens nothing; visit http://127.0.0.1:8765/ (or click a reminder) to use it.
+Opens nothing; visit http://127.0.0.1:8770/ (or click a reminder) to use it.
 Output goes to data/server.log because pythonw has no console.
 """
 

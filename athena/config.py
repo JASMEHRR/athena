@@ -33,7 +33,12 @@ SECRETS_DIR = ROOT / "secrets"
 TZ = ZoneInfo("Asia/Kolkata")
 
 HOST = "127.0.0.1"
-PORT = int(os.environ.get("ATHENA_PORT", "8765"))
+# 8770 since 24 Nov 2026. Athena used 8765 before that, but Post Studio (agent-os)
+# needs 8765 for its Google sign-in, and Athena starts first at login, so Post
+# Studio could never start. athena/carryover.py moves the browser's saved
+# settings across once. ATHENA_PORT=8765 puts everything back as it was.
+PORT = int(os.environ.get("ATHENA_PORT", "8770"))
+LEGACY_PORT = 8765
 TEST_PORT = 8766
 
 # LibreOffice is used only if it is already installed; Athena never installs it.

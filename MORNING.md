@@ -30,7 +30,7 @@ Athena is being built. This file is kept up to date as work finishes.
 - Reminders, Google Classroom sync and the refresh spec are built but not switched on.
 
 ## How to open Athena
-Double-click **Open Athena** at the top of the Athena folder. It opens http://127.0.0.1:8765 in your browser. Keep that window open while you study.
+Double-click **Open Athena** at the top of the Athena folder. It opens http://127.0.0.1:8770 in your browser. Keep that window open while you study.
 
 To keep it one click away, right-click **Open Athena** and choose **Pin to Start**, or **Show more options**, then **Pin to taskbar**.
 

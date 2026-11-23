@@ -18,7 +18,7 @@ content/topics, examples, frameworks, links, pyqs, patterns, syllabus
 data/athena.db  (c_* content tables, rebuilt; p_* progress tables, kept forever)
         |
         v
-FastAPI on 127.0.0.1:8765  ->  web/ (plain HTML, CSS, ES modules)
+FastAPI on 127.0.0.1:8770  ->  web/ (plain HTML, CSS, ES modules)
 ```
 
 ## Package layout (`athena/`)

@@ -13,7 +13,11 @@ import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "http://127.0.0.1:8765/"
+sys.path.insert(0, str(ROOT))
+
+from athena import carryover, config  # noqa: E402 (needs ROOT on the path first)
+
+URL = f"http://{config.HOST}:{config.PORT}/"
 NO_WINDOW = 0x08000000 | 0x00000008  # CREATE_NO_WINDOW | DETACHED_PROCESS
 
 
@@ -49,8 +53,14 @@ if __name__ == "__main__":
             if healthy():
                 break
             time.sleep(0.5)
+    # First launch since the move to a new port: open the old address once, so the
+    # browser hands its saved settings over (athena/carryover.py), then the new one.
+    hand_over = carryover.start("app")
+    open_url = hand_over.url if hand_over else URL
     exe = app_browser()
     if exe:
-        subprocess.Popen([exe, f"--app={URL}", "--window-size=1400,900"])
+        subprocess.Popen([exe, f"--app={open_url}", "--window-size=1400,900"])
     else:
-        webbrowser.open(URL)
+        webbrowser.open(open_url)
+    if hand_over:
+        hand_over.wait()

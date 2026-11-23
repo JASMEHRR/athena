@@ -20,7 +20,7 @@ Content today: 28 slide decks across 8 subjects, 152 topics, lessons with check 
 
 1. Install Python 3.11.
 2. Double-click `scripts\install-athena.bat` once (creates `.venv` and installs `requirements-local.txt`).
-3. Double-click **Open Athena** in the project folder (or `scripts\start-athena.bat`). It loads the latest content, backs up progress and opens http://127.0.0.1:8765.
+3. Double-click **Open Athena** in the project folder (or `scripts\start-athena.bat`). It loads the latest content, backs up progress and opens http://127.0.0.1:8770.
 
 Progress lives in `data/athena.db` on your machine (not in git).
 

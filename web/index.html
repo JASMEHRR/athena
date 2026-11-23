@@ -8,6 +8,25 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ededf0'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='700' text-anchor='middle' fill='%230b0b0d'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/css/app.css">
 <script>
+  // Settings handed over from Athena's old address, once (see athena/carryover.py).
+  // Runs before app.js, so the router never sees the #restore fragment.
+  (function () {
+    var m = /^#restore=([A-Za-z0-9_-]+)$/.exec(location.hash);
+    if (!m) return;
+    try {
+      var bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var items = JSON.parse(new TextDecoder().decode(bytes));
+      for (var k in items) {
+        if (Object.prototype.hasOwnProperty.call(items, k) && k.indexOf("athena-") === 0
+            && typeof items[k] === "string" && localStorage.getItem(k) === null) {
+          localStorage.setItem(k, items[k]);
+        }
+      }
+    } catch (e) { /* a bad hand-over must never stop Athena from loading */ }
+    history.replaceState(null, "", location.pathname + location.search);
+  })();
   try { document.documentElement.dataset.theme = localStorage.getItem("athena-theme") || "dark"; } catch (e) {}
 </script>
 </head>
