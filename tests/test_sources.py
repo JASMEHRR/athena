@@ -6,7 +6,7 @@ from pathlib import Path
 
 from athena import config, sources
 
-REAL_SUBJECTS = config.ROOT / "content" / "subjects.json"
+REAL_SUBJECTS = config.ROOT / "archive" / "semester-1" / "content" / "subjects.json"
 
 
 def _setup(tmp_path: Path, manifest: dict) -> tuple[Path, Path, Path]:
@@ -66,7 +66,7 @@ def test_inbox_classified_by_folder(tmp_path):
 
 
 def test_subject_for_name():
-    subjects = sources.load_subjects()
+    subjects = [sources.Subject(**s) for s in json.loads(REAL_SUBJECTS.read_text(encoding="utf-8"))]
     assert sources.subject_for_name("Marketing Management", subjects) == "mm"
     assert sources.subject_for_name("EMDM_2026-28", subjects) == "emdm"
     assert sources.subject_for_name("Sustainability in Practice 2026-27", subjects) == "sip1"

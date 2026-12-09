@@ -118,7 +118,7 @@ def _walk(root: Path, source: str, skip_prefixes: list[str]) -> list[SourceFile]
         if not path.is_file():
             continue
         rel = path.relative_to(root).as_posix()
-        if any(rel == p or rel.startswith(p + "/") for p in skip_prefixes):
+        if any(p == "" or rel == p or rel.startswith(p + "/") for p in skip_prefixes):
             continue
         try:
             stat = path.stat()

@@ -15,7 +15,7 @@ from pptx.util import Inches, Pt
 
 from athena import config, render
 
-REAL_CONTENT = config.ROOT / "content"
+REAL_CONTENT = config.ROOT / "archive" / "semester-1" / "content"  # frozen fixture
 
 
 @pytest.fixture
